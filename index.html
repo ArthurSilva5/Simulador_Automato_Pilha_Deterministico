@@ -7,45 +7,48 @@
     <title>Simulador de Autômato de Pilha Determinístico</title>
     <link rel="shortcut icon" href="./imagens/pilha-de-cubos.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="bg-light">
 
     <div class="container py-4">
 
-        <h2 class="mb-3 text-center fw-bold">Simulador de Autômato de Pilha Determinístico</h2>
+        <h2 class="mb-4 text-center fw-bold">Simulador de Autômato de Pilha Determinístico - APD</h2>
 
         <div class="card mb-4">
-            <div class="card-header fw-bold">Definição do Autômato</div>
+            <div class="card-header fw-bold">Definição dos dados do autômato</div>
             <div class="card-body row g-3">
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label">Alfabeto de Entrada</label>
                     <input id="entradaAlfabeto" class="form-control" placeholder="Ex: a,b,c">
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label">Lista de Estados</label>
                     <input id="listaEstados" class="form-control" placeholder="Ex: q0,q1,q2">
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label">Estado Inicial</label>
                     <input id="estadoInicial" class="form-control" placeholder="Ex: q0">
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label">Estados Finais</label>
                     <input id="listaEstadosFinais" class="form-control" placeholder="Ex: q1,q2">
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label class="form-label">Alfabeto da Pilha</label>
                     <input id="alfabetoPilha" class="form-control" placeholder="Ex: X,Y,Z">
                 </div>
 
-                <div class="col-md-4">
-                    <button id="botaoConfirmarAutomato" class="btn btn-primary w-100 mt-4">Confirmar Autômato</button>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button id="botaoConfirmarAutomato" class="btn btn-primary w-100">
+                        <i class="bi bi-check-circle me-1"></i>Confirmar Dados
+                    </button>
                 </div>
             </div>
         </div>
@@ -54,58 +57,92 @@
             <div class="card-header fw-bold">Lista de Transições</div>
             <div class="card-body">
 
-                <div class="row g-2 mb-2">
-                    <div class="col-md-2"><input id="transEstadoAtual" class="form-control" placeholder="Estado Atual">
+                <!-- Área de entrada de dados -->
+                <div class="bg-light border rounded p-3">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-2">
+                            <label for="transEstadoAtual" class="form-label small mb-1 mx-1 fw-bold">Estado Atual</label>
+                            <input id="transEstadoAtual" class="form-control" placeholder="Estado Atual">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="transProximoEstado" class="form-label small mb-1 mx-1 fw-bold">Próximo Estado</label>
+                            <input id="transProximoEstado" class="form-control" placeholder="Próximo Estado">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="transLidoFita" class="form-label small mb-1 mx-1 fw-bold">Lido Fita</label>
+                            <input id="transLidoFita" class="form-control" placeholder="Lido Fita (?=teste, e=ε)">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="transLidoPilha" class="form-label small mb-1 mx-1 fw-bold">Lido Pilha</label>
+                            <input id="transLidoPilha" class="form-control" placeholder="Lido Pilha (?=teste, e=ε)">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="transGravadoPilha" class="form-label small mb-1 mx-1 fw-bold">Gravado Pilha</label>
+                            <input id="transGravadoPilha" class="form-control" placeholder="Grava Pilha (e=ε)">
+                        </div>
+                        <div class="col-md-2">
+                            <button id="botaoAdicionarTransicao" class="btn btn-success w-100">
+                                <i class="bi bi-plus-lg me-1"></i>Adicionar
+                            </button>
+                        </div>
                     </div>
-                    <div class="col-md-2"><input id="transProximoEstado" class="form-control"
-                            placeholder="Próximo Estado"></div>
-                    <div class="col-md-2"><input id="transLidoFita" class="form-control"
-                            placeholder="Lido Fita (?=teste, e=ε)"></div>
-                    <div class="col-md-2"><input id="transLidoPilha" class="form-control"
-                            placeholder="Lido Pilha (?=teste, e=ε)"></div>
-                    <div class="col-md-2"><input id="transGravadoPilha" class="form-control"
-                            placeholder="Grava Pilha (e=ε)"></div>
-                    <div class="col-md-2"><button id="botaoAdicionarTransicao"
-                            class="btn btn-success w-100">Adicionar</button></div>
                 </div>
 
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Atual</th>
-                            <th>Próximo</th>
-                            <th>Lido Fita</th>
-                            <th>Lido Pilha</th>
-                            <th>Gravado Pilha</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabelaTransicoes"></tbody>
-                </table>
+                <hr class="my-4">
+
+                <!-- Área de exibição das transições -->
+                <h6 class="text-muted fw-semibold mb-2">Transições Cadastradas</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Atual</th>
+                                <th>Próximo</th>
+                                <th>Lido Fita</th>
+                                <th>Lido Pilha</th>
+                                <th>Gravado Pilha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaTransicoes"></tbody>
+                    </table>
+                </div>
+
             </div>
         </div>
 
-        <hr class="border border-2 opacity-100 mt-5 mb-5">
-
         <div class="card mb-4">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <span class="fw-bold">Execução</span>
+                <span class="fw-bold">Detalhes da Execução</span>
 
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <button id="botaoIniciarExecucao" class="btn btn-primary btn-sm">Iniciar Execução</button>
-                    <button id="botaoProximoPasso" class="btn btn-warning btn-sm">Próximo Passo</button>
-                    <button id="botaoResetar" class="btn btn-danger btn-sm">Reiniciar Autômato</button>
+                    <button id="botaoIniciarExecucao" class="btn btn-success btn-sm">
+                        <i class="bi bi-play-fill me-1"></i>Iniciar Execução
+                    </button>
+                    <button id="botaoProximoPasso" class="btn btn-warning btn-sm">
+                        <i class="bi bi-skip-forward-fill me-1"></i>Próximo Passo
+                    </button>
+                    <button id="botaoResetar" class="btn btn-danger btn-sm">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar Autômato
+                    </button>
                 </div>
             </div>
 
+
             <div class="card-body">
 
-                <div class="input-group mb-3">
-                    <span class="input-group-text fw-semibold bg-light border-success" style="width: 230px;">Sentença de
-                        Entrada:</span>
-                    <input id="entradaSentenca" type="text" class="form-control border-success font-monospace"
-                        placeholder="Digite a sentença para testar (Ex: aabb)" autocomplete="off">
+                <!-- Área de entrada da sentença -->
+                <div class="bg-light border rounded p-3">
+                    <div class="input-group">
+                        <span class="input-group-text fw-semibold bg-white border-success"
+                            style="width: 230px;">Sentença de Entrada:</span>
+                        <input id="entradaSentenca" type="text" class="form-control border-success font-monospace"
+                            placeholder="Digite a sentença para testar (Ex: aabb)" autocomplete="off">
+                    </div>
                 </div>
 
+                <hr class="my-4">
+
+                <!-- Área de exibição da execução -->
                 <table class="table table-sm table-striped table-bordered mb-3">
                     <tbody>
                         <tr>
@@ -121,7 +158,7 @@
                             <td id="exTransicao" class="font-monospace"></td>
                         </tr>
                         <tr>
-                            <th>Estado da Pilha:</th>
+                            <th>Situação da Pilha:</th>
                             <td>
                                 <div id="exPilha" class="font-monospace">
                                     <div class="text-muted">(vazia)</div>
@@ -133,7 +170,7 @@
 
                 <h4 id="exResultado" class="text-center fw-bold my-3"></h4>
 
-                <h5>Histórico de Passos</h5>
+                <h6 class="text-muted fw-semibold mt-4 mb-2">Histórico de Passos</h6>
                 <div class="table-responsive">
                     <table class="table table-sm table-bordered table-striped mb-0">
                         <thead class="table-light">
@@ -158,7 +195,7 @@
 
     </div>
 
-    <script type="module" src="scripts/6_eventosBotoes.js"></script>
+    <script type="module" src="js/6_eventosBotoes.js"></script>
 
 </body>
 

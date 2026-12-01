@@ -9,9 +9,16 @@ export const obterDadosAutomato = () => dadosAutomato;
 export const obterListaTransicoes = () => listaTransicoes;
 export const obterExecucao = () => execucao;
 export const obterHistoricoPassos = () => historicoPassos;
-
 export const execucaoEstaEmAndamento = () => {
-    return execucao !== null && execucao.concluida === false;
+    if (execucao === null) {
+        return false;
+    }
+
+    if (execucao.concluida === true) {
+        return false;
+    }
+
+    return true;
 };
 
 // Gerenciamento do autômato e das transições

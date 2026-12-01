@@ -41,14 +41,17 @@ const condicaoPilhaConflita = (pilhaNova, pilhaExistente) => {
     return saoIguais || algumaEhEpsilon;
 };
 
+// Verifica se a nova transição gera duplicata ou não determinismo com as já cadastradas
 export const verificarConflitoDeterministico = (novaTransicao, listaTransicoes) => {
-    for (const transicaoExistente of listaTransicoes) {
-        if (transicaoExistente.estadoAtual !== novaTransicao.estadoAtual) {
+    for (const transicaoAtual of listaTransicoes) {
+        // Ignora transições de outros estados, pois não disputam a mesma escolha
+        if (transicaoAtual.estadoAtual !== novaTransicao.estadoAtual) {
             continue;
         }
 
-        const mesmaFita = transicaoExistente.lidoFita === novaTransicao.lidoFita;
-        const mesmaPilha = transicaoExistente.lidoPilha === novaTransicao.lidoPilha;
+        // 1. Bloqueia transições idênticas (mesma leitura de fita e de pilha)
+        const mesmaFita = transicaoAtual.lidoFita === novaTransicao.lidoFita;
+        const mesmaPilha = transicaoAtual.lidoPilha === novaTransicao.lidoPilha;
 
         if (mesmaFita === true && mesmaPilha === true) {
             return {
@@ -57,17 +60,19 @@ export const verificarConflitoDeterministico = (novaTransicao, listaTransicoes) 
             };
         }
 
-        const conflitoNaFita = condicaoFitaConflita(novaTransicao.lidoFita, transicaoExistente.lidoFita);
-        const conflitoNaPilha = condicaoPilhaConflita(novaTransicao.lidoPilha, transicaoExistente.lidoPilha);
+        // 2. Bloqueia sobreposição (ex.: conflito com épsilon) quando fita e pilha podem casar ao mesmo tempo
+        const conflitoNaFita = condicaoFitaConflita(novaTransicao.lidoFita, transicaoAtual.lidoFita);
+        const conflitoNaPilha = condicaoPilhaConflita(novaTransicao.lidoPilha, transicaoAtual.lidoPilha);
 
         if (conflitoNaFita === true && conflitoNaPilha === true) {
             return {
                 temConflito: true,
-                mensagem: `Conflito não determinístico no estado "${novaTransicao.estadoAtual}": já existe transição com fita "${transicaoExistente.lidoFita}" e pilha "${transicaoExistente.lidoPilha}".`
+                mensagem: `Conflito não determinístico no estado "${novaTransicao.estadoAtual}": já existe transição com fita "${transicaoAtual.lidoFita}" e pilha "${transicaoAtual.lidoPilha}".`
             };
         }
     }
 
+    // Nenhuma regra existente entrou em conflito
     return { temConflito: false };
 };
 
