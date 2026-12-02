@@ -74,8 +74,12 @@ O símbolo **ε** representa "nada": a ação correspondente simplesmente não a
  
 A diferença está em **quantas transições são possíveis em cada situação**.
  
-- **APD (determinístico):** para cada combinação de estado, símbolo lido e topo da pilha, existe no máximo uma transição. A computação segue um **único caminho**.
-- **APND (não determinístico):** a mesma combinação pode ter várias transições. A computação se divide em **vários caminhos** simultâneos.
+**APD (determinístico):** para cada combinação de estado, símbolo lido e topo da pilha, existe no máximo uma transição. A computação segue um **único caminho**.
+ 
+**APND (não determinístico):** a mesma combinação pode ter várias transições. A computação se divide em **vários caminhos** simultâneos.
+ 
+### Comparação
+ 
 | Tópico | APD | APND |
 |---|---|---|
 | Transições por passo | No máximo uma | Várias para a mesma situação |
