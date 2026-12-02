@@ -96,55 +96,75 @@ O APD é mais simples e sem ambiguidade. O APND tem maior poder de reconheciment
  
 ## 4. Caso de teste
  
-Autômato cadastrado no simulador, com a linguagem **L = aⁿbⁿa, n ≥ 1**: uma sequência de `a`s, seguida da mesma quantidade de `b`s, terminando com um `a`.
+Autômato cadastrado no simulador para **verificar parênteses balanceados**: aceita cadeias em que cada `(` tem o seu `)` correspondente, na ordem correta.
  
 ### 4.1 Definição do autômato
  
-- **Σ** = { a, b }
-- **Q** = { q0, q1, q2 }
-- **q₀** = q0
-- **F** = { q2 }
-- **V** = { A, Z₀ }
-**Transições** (lê, desempilha, empilha)
+Dados informados em *Definição dos dados do autômato*:
  
-| # | De | Lê | Desempilha | Empilha | Para | Função |
+| Campo | Valor |
+|---|---|
+| Alfabeto de Entrada (Σ) | `(` , `)` |
+| Lista de Estados (Q) | q0, q1 |
+| Estado Inicial (q₀) | q0 |
+| Estados Finais (F) | q1 |
+| Alfabeto da Pilha (V) | P |
+ 
+**Transições cadastradas**
+ 
+| # | Atual | Próximo | Lido Fita | Lido Pilha | Gravado Pilha | Função |
 |---|---|---|---|---|---|---|
-| 1 | q0 | a | ε | A | q0 | Empilha um `A` para cada `a` |
-| 2 | q0 | b | A | ε | q1 | Primeiro `b`: desempilha `A` e muda de fase |
-| 3 | q1 | b | A | ε | q1 | Desempilha um `A` para cada `b` |
-| 4 | q1 | a | Z₀ | ε | q2 | Pilha só com `Z₀`: o `a` final leva à aceitação |
+| 1 | q0 | q0 | `(` | ε | P | Para cada `(`, empilha um `P` |
+| 2 | q0 | q0 | `)` | P | ε | Para cada `)`, desempilha um `P` |
+| 3 | q0 | q1 | `?` | `?` | ε | Fim da fita com pilha vazia: vai ao estado final |
  
-Os `a`s iniciais são guardados na pilha e cada `b` consome um `A`. O `a` final só é aceito quando as quantidades de `a` e `b` são iguais.
+> Nas colunas, ε significa "nada" (não desempilha ou não empilha) e `?` representa o fim da entrada com a pilha vazia.
  
-### 4.2 Sentença aceita
+**Ideia:** cada parêntese aberto é guardado na pilha e cada parêntese fechado consome um. Se, ao final da fita, a pilha estiver vazia, todos os parênteses foram fechados e o autômato segue para o estado final `q1`. Se um `)` aparecer sem `(` correspondente, a pilha está vazia e não há transição possível. Se sobrar `P` na pilha, houve `(` sem fechamento.
  
-**Sentença:** `_____________` *(a ser apresentada; deve ter a forma aⁿbⁿa)*
+### 4.2 Sentenças aceitas
  
-Pilha inicial: `Z₀` (topo à esquerda).
+| Sentença | Resultado |
+|---|---|
+| `()` | Aceita |
+| `(()())` | Aceita |
  
-| Passo | Estado | Lê | Topo | Transição | Novo estado | Pilha |
+**Execução de `()`** (pilha inicial vazia)
+ 
+| Passo | Estado | Lê | Pilha antes | Transição | Novo estado | Pilha depois |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| … | | | | | | |
+| 1 | q0 | `(` | vazia | `(`, ε, P | q0 | `P` |
+| 2 | q0 | `)` | `P` | `)`, P, ε | q0 | vazia |
+| 3 | q0 | fim da fita | vazia | `?`, `?`, ε | q1 | vazia |
  
-**Resultado:** aceita, pois a fita termina no estado final `q2`.
+**Resultado:** aceita. A fita terminou com a pilha vazia, no estado final `q1`.
+ 
+**Execução de `(()())`**
+ 
+| Passo | Estado | Lê | Pilha antes | Transição | Novo estado | Pilha depois |
+|---|---|---|---|---|---|---|
+| 1 | q0 | `(` | vazia | `(`, ε, P | q0 | `P` |
+| 2 | q0 | `(` | `P` | `(`, ε, P | q0 | `P P` |
+| 3 | q0 | `)` | `P P` | `)`, P, ε | q0 | `P` |
+| 4 | q0 | `(` | `P` | `(`, ε, P | q0 | `P P` |
+| 5 | q0 | `)` | `P P` | `)`, P, ε | q0 | `P` |
+| 6 | q0 | `)` | `P` | `)`, P, ε | q0 | vazia |
+| 7 | q0 | fim da fita | vazia | `?`, `?`, ε | q1 | vazia |
+ 
+**Resultado:** aceita. Todos os parênteses abertos foram fechados.
  
 ### 4.3 Sentença rejeitada
  
-**Sentença:** `aaba`
+**Sentença:** `(()`
  
-Pilha inicial: `Z₀` (topo à esquerda).
- 
-| Passo | Estado | Lê | Topo | Transição | Novo estado | Pilha |
+| Passo | Estado | Lê | Pilha antes | Transição | Novo estado | Pilha depois |
 |---|---|---|---|---|---|---|
-| 1 | q0 | `a` | Z₀ | (a, ε, A) | q0 | `A Z₀` |
-| 2 | q0 | `a` | A | (a, ε, A) | q0 | `A A Z₀` |
-| 3 | q0 | `b` | A | (b, A, ε) | q1 | `A Z₀` |
-| 4 | q1 | `a` | A | nenhuma | – | – |
+| 1 | q0 | `(` | vazia | `(`, ε, P | q0 | `P` |
+| 2 | q0 | `(` | `P` | `(`, ε, P | q0 | `P P` |
+| 3 | q0 | `)` | `P P` | `)`, P, ε | q0 | `P` |
+| 4 | q0 | fim da fita | `P` | nenhuma | – | – |
  
-**Resultado:** rejeitada. No passo 4, a única transição de `q1` para `a` exige `Z₀` no topo, mas o topo é `A`. Não há movimento possível. A entrada tinha dois `a`s e apenas um `b`, então ainda sobrava um `A` na pilha.
+**Resultado:** rejeitada. No passo 4, a fita terminou, mas a pilha ainda tem um `P`. A transição para `q1` exige pilha vazia, então o autômato permanece em `q0`, que não é estado final. Isso mostra que havia um `(` sem o `)` correspondente.
  
 ---
  
