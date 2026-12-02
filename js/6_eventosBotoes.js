@@ -4,16 +4,8 @@ import * as ValidacaoTransicoes from "./3_validacaoTransicoesDeterminismo.js";
 import * as Execucao from "./4_execucaoPassoAPasso.js";
 import * as Tela from "./5_manipulacaoTela.js";
 
-// Atualiza a tabela de transições vinculando o botão de remover
-const atualizarTabelaTransicoesNaTela = () => {
-    const listaTransicoes = Memoria.obterListaTransicoes();
-    const emAndamento = Memoria.execucaoEstaEmAndamento();
-
-    Tela.exibirTabelaTransicoes(listaTransicoes, emAndamento, aoClicarRemoverTransicao);
-};
-
-// Evento do botão "Confirmar Autômato"
-const aoClicarConfirmarAutomato = () => {
+// Valida e salva os dados do autômato ao clicar em "Confirmar Dados"
+const confirmarDadosAutomato = () => {
     if (Memoria.execucaoEstaEmAndamento() === true) {
         Tela.exibirAlerta("Não é possível alterar os dados do autômato durante a execução. Aguarde a conclusão ou use o botão Reiniciar Autômato.");
         return;
@@ -33,8 +25,8 @@ const aoClicarConfirmarAutomato = () => {
     Tela.exibirAlerta("Autômato confirmado com sucesso!");
 };
 
-// Eventos de adicionar e remover transições
-const aoClicarAdicionarTransicao = () => {
+// Valida o determinismo e cadastra uma nova transição ao clicar em "Adicionar"
+const adicionarTransicao = () => {
     if (Memoria.execucaoEstaEmAndamento() === true) {
         Tela.exibirAlerta("Não é possível adicionar transições durante a execução. Aguarde a conclusão ou use o botão Reiniciar Autômato.");
         return;
@@ -55,7 +47,8 @@ const aoClicarAdicionarTransicao = () => {
     Tela.limparFormularioTransicao();
 };
 
-const aoClicarRemoverTransicao = (indice) => {
+// Exclui uma transição cadastrada pelo índice ao clicar em "Remover"
+const removerTransicao = (indice) => {
     if (Memoria.execucaoEstaEmAndamento() === true) {
         Tela.exibirAlerta("Não é possível remover transições durante a execução. Aguarde a conclusão ou use o botão Reiniciar Autômato.");
         return;
@@ -65,8 +58,8 @@ const aoClicarRemoverTransicao = (indice) => {
     atualizarTabelaTransicoesNaTela();
 };
 
-// Eventos de controle da execução passo a passo
-const aoClicarIniciarExecucao = () => {
+// Valida o autômato, as transições e a sentença para preparar a simulação ao clicar em "Iniciar Execução"
+const iniciarExecucao = () => {
     const dadosAutomato = Memoria.obterDadosAutomato();
     const listaTransicoes = Memoria.obterListaTransicoes();
 
@@ -90,7 +83,8 @@ const aoClicarIniciarExecucao = () => {
     Tela.atualizarBotaoProximoPasso(Memoria.obterExecucao());
 };
 
-const aoClicarProximoPasso = () => {
+// Avança um passo da simulação, atualiza o histórico e verifica a conclusão ao clicar em "Próximo Passo"
+const executarProximoPasso = () => {
     const execucaoAtual = Memoria.obterExecucao();
 
     if (execucaoAtual === null) {
@@ -130,19 +124,28 @@ const aoClicarProximoPasso = () => {
     }
 };
 
-const aoClicarResetar = () => {
+// Limpa o estado da execução atual e libera os campos da tela ao clicar em "Reiniciar Autômato"
+const reiniciarAutomato = () => {
     Memoria.limparExecucao();
     Tela.limparExibicaoExecucao();
     Tela.desbloquearTodosCampos();
     atualizarTabelaTransicoesNaTela();
 };
 
+// Redesenha a tabela de transições na tela vinculando o botão de remover
+const atualizarTabelaTransicoesNaTela = () => {
+    const listaTransicoes = Memoria.obterListaTransicoes();
+    const emAndamento = Memoria.execucaoEstaEmAndamento();
+
+    Tela.exibirTabelaTransicoes(listaTransicoes, emAndamento, removerTransicao);
+};
+
 // Vinculação dos botões e estado inicial da página
-document.getElementById("botaoConfirmarAutomato").onclick = aoClicarConfirmarAutomato;
-document.getElementById("botaoAdicionarTransicao").onclick = aoClicarAdicionarTransicao;
-document.getElementById("botaoIniciarExecucao").onclick = aoClicarIniciarExecucao;
-document.getElementById("botaoProximoPasso").onclick = aoClicarProximoPasso;
-document.getElementById("botaoResetar").onclick = aoClicarResetar;
+document.getElementById("botaoConfirmarAutomato").onclick = confirmarDadosAutomato;
+document.getElementById("botaoAdicionarTransicao").onclick = adicionarTransicao;
+document.getElementById("botaoIniciarExecucao").onclick = iniciarExecucao;
+document.getElementById("botaoProximoPasso").onclick = executarProximoPasso;
+document.getElementById("botaoResetar").onclick = reiniciarAutomato;
 
 atualizarTabelaTransicoesNaTela();
 Tela.atualizarBotaoProximoPasso(null);
