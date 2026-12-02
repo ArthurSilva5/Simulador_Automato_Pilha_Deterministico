@@ -4,7 +4,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
  
-Simulador web de Autômato de Pilha Determinístico, desenvolvido durante a disciplina de **Linguagens Formais e Compiladores** (Ciência da Computação – UNISC).
+Simulador web de Autômato de Pilha Determinístico, desenvolvido para a disciplina de **Linguagens Formais e Compiladores** (Ciência da Computação – UNISC).
  
 ## Sumário
  
@@ -18,7 +18,9 @@ Simulador web de Autômato de Pilha Determinístico, desenvolvido durante a disc
 ## 1. Simulador
  
 **Acesso:** [https://simuladorautomatopilhadeterministic-sable.vercel.app/](https://simuladorautomatopilhadeterministic-sable.vercel.app/)
-
+ 
+O simulador permite cadastrar estados, transições, estado inicial e estados finais de um APD, e testar sentenças acompanhando a leitura da fita e a pilha a cada passo.
+ 
 ---
  
 ## 2. O que é um APD e sua estrutura
@@ -42,7 +44,7 @@ Um APD é definido formalmente por **M = (Σ, Q, δ, q₀, F, V)**:
 | **δ** | Função de transição |
 | **q₀** | Estado inicial |
 | **F** | Conjunto de estados finais (de aceitação) |
-| **V** | Alfabeto da pilha (símbolos empilháveis, incluindo o símbolo inicial `Z₀`) |
+| **V** | Alfabeto da pilha (símbolos empilháveis) |
  
 ### Função de transição
  
@@ -159,7 +161,7 @@ Em cada caso são apresentados os **dados do autômato**, as **transições**, a
 | Lista de Estados (Q) | q0, q1, q2 |
 | Estado Inicial (q₀) | q0 |
 | Estados Finais (F) | q2 |
-| Alfabeto da Pilha (V) | A, Z₀ |
+| Alfabeto da Pilha (V) | A, X |
  
 **Transições**
  
@@ -168,20 +170,20 @@ Em cada caso são apresentados os **dados do autômato**, as **transições**, a
 | 1 | q0 | q0 | a | ε | A | Empilha um `A` para cada `a` |
 | 2 | q0 | q1 | b | A | ε | Primeiro `b`: desempilha `A` e muda de fase |
 | 3 | q1 | q1 | b | A | ε | Desempilha um `A` para cada `b` |
-| 4 | q1 | q2 | a | Z₀ | ε | Pilha só com `Z₀`: o `a` final leva à aceitação |
+| 4 | q1 | q2 | a | X | ε | Pilha só com `X`: o `a` final leva à aceitação |
  
 **Entrada:** `aaba`
  
-**Execução** (pilha inicial `Z₀`, topo à esquerda)
+**Execução** (pilha inicial `X`, topo à esquerda)
  
 | Passo | Estado | Lê | Topo | Transição | Novo estado | Pilha |
 |---|---|---|---|---|---|---|
-| 1 | q0 | `a` | Z₀ | (a, ε, A) | q0 | `A Z₀` |
-| 2 | q0 | `a` | A | (a, ε, A) | q0 | `A A Z₀` |
-| 3 | q0 | `b` | A | (b, A, ε) | q1 | `A Z₀` |
+| 1 | q0 | `a` | X | (a, ε, A) | q0 | `A X` |
+| 2 | q0 | `a` | A | (a, ε, A) | q0 | `A A X` |
+| 3 | q0 | `b` | A | (b, A, ε) | q1 | `A X` |
 | 4 | q1 | `a` | A | nenhuma | – | – |
  
-**Resultado final: REJEITADA.** No passo 4, o autômato está em `q1`, lê `a` e o topo da pilha é `A`. A única transição de `q1` para `a` exige `Z₀` no topo, então não há movimento possível. A entrada tinha dois `a`s e apenas um `b`, por isso sobrou um `A` na pilha.
+**Resultado final: REJEITADA.** No passo 4, o autômato está em `q1`, lê `a` e o topo da pilha é `A`. A única transição de `q1` para `a` exige `X` no topo, então não há movimento possível. A entrada tinha dois `a`s e apenas um `b`, por isso sobrou um `A` na pilha.
  
 ---
  
