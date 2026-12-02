@@ -4,7 +4,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
  
-Simulador web de Autômato de Pilha Determinístico, desenvolvido para a disciplina de **Linguagens Formais e Compiladores** (Ciência da Computação – UNISC).
+Simulador web de Autômato de Pilha Determinístico, desenvolvido durante a disciplina de **Linguagens Formais e Compiladores** (Ciência da Computação – UNISC).
  
 ## Sumário
  
@@ -18,9 +18,7 @@ Simulador web de Autômato de Pilha Determinístico, desenvolvido para a discipl
 ## 1. Simulador
  
 **Acesso:** [https://simuladorautomatopilhadeterministic-sable.vercel.app/](https://simuladorautomatopilhadeterministic-sable.vercel.app/)
- 
-O simulador permite cadastrar estados, transições, estado inicial e estados finais de um APD, e testar sentenças acompanhando a leitura da fita e a pilha a cada passo.
- 
+
 ---
  
 ## 2. O que é um APD e sua estrutura
@@ -96,52 +94,22 @@ O APD é mais simples e sem ambiguidade. O APND tem maior poder de reconheciment
  
 ## 4. Casos de teste
  
-Dois autômatos são testados no simulador: o **Autômato 1** demonstra uma sentença **rejeitada** e o **Autômato 2** demonstra sentenças **aceitas**.
+O simulador é demonstrado com **dois autômatos diferentes**, um para cada caso de teste:
+ 
+| Caso | Autômato | Entrada | Resultado |
+|---|---|---|---|
+| **1. Sucesso** | Parênteses balanceados | `(()())` | **Aceita** |
+| **2. Rejeição** | L = aⁿbⁿa, n ≥ 1 | `aaba` | **Rejeitada** |
+ 
+Em cada caso são apresentados os **dados do autômato**, as **transições**, a **entrada** testada e o **resultado final**.
  
 ---
  
-### 4.1 Autômato 1: L = aⁿbⁿa, n ≥ 1 (caso de rejeição)
+### Caso de teste 1: Sucesso (sentença aceita)
  
-Reconhece uma sequência de `a`s, seguida da mesma quantidade de `b`s, terminando com um `a`.
+**Autômato:** verifica parênteses balanceados. Cada `(` tem o seu `)` correspondente, na ordem correta.
  
-**Definição**
- 
-- **Σ** = { a, b }
-- **Q** = { q0, q1, q2 }
-- **q₀** = q0
-- **F** = { q2 }
-- **V** = { A, Z₀ }
-**Transições** (lê, desempilha, empilha)
- 
-| # | De | Lê | Desempilha | Empilha | Para | Função |
-|---|---|---|---|---|---|---|
-| 1 | q0 | a | ε | A | q0 | Empilha um `A` para cada `a` |
-| 2 | q0 | b | A | ε | q1 | Primeiro `b`: desempilha `A` e muda de fase |
-| 3 | q1 | b | A | ε | q1 | Desempilha um `A` para cada `b` |
-| 4 | q1 | a | Z₀ | ε | q2 | Pilha só com `Z₀`: o `a` final leva à aceitação |
- 
-Os `a`s iniciais são guardados na pilha e cada `b` consome um `A`. O `a` final só é aceito quando as quantidades de `a` e `b` são iguais.
- 
-**Sentença rejeitada:** `aaba`
- 
-Pilha inicial: `Z₀` (topo à esquerda).
- 
-| Passo | Estado | Lê | Topo | Transição | Novo estado | Pilha |
-|---|---|---|---|---|---|---|
-| 1 | q0 | `a` | Z₀ | (a, ε, A) | q0 | `A Z₀` |
-| 2 | q0 | `a` | A | (a, ε, A) | q0 | `A A Z₀` |
-| 3 | q0 | `b` | A | (b, A, ε) | q1 | `A Z₀` |
-| 4 | q1 | `a` | A | nenhuma | – | – |
- 
-**Resultado:** rejeitada. No passo 4, a única transição de `q1` para `a` exige `Z₀` no topo, mas o topo é `A`. Não há movimento possível. A entrada tinha dois `a`s e apenas um `b`, então ainda sobrava um `A` na pilha.
- 
----
- 
-### 4.2 Autômato 2: parênteses balanceados (caso de aceitação)
- 
-Aceita cadeias em que cada `(` tem o seu `)` correspondente, na ordem correta.
- 
-**Definição** (dados informados em *Definição dos dados do autômato*)
+**Dados**
  
 | Campo | Valor |
 |---|---|
@@ -151,7 +119,7 @@ Aceita cadeias em que cada `(` tem o seu `)` correspondente, na ordem correta.
 | Estados Finais (F) | q1 |
 | Alfabeto da Pilha (V) | P |
  
-**Transições cadastradas**
+**Transições**
  
 | # | Atual | Próximo | Lido Fita | Lido Pilha | Gravado Pilha | Função |
 |---|---|---|---|---|---|---|
@@ -159,23 +127,11 @@ Aceita cadeias em que cada `(` tem o seu `)` correspondente, na ordem correta.
 | 2 | q0 | q0 | `)` | P | ε | Para cada `)`, desempilha um `P` |
 | 3 | q0 | q1 | `?` | `?` | ε | Fim da fita com pilha vazia: vai ao estado final |
  
-> Nas colunas, ε significa "nada" (não desempilha ou não empilha) e `?` representa o fim da entrada com a pilha vazia.
+> ε significa "nada" (não desempilha ou não empilha). `?` representa o fim da entrada com a pilha vazia.
  
-Cada parêntese aberto é guardado na pilha e cada parêntese fechado consome um. Se, ao final da fita, a pilha estiver vazia, todos foram fechados e o autômato segue para o estado final `q1`.
+**Entrada:** `(()())`
  
-**Sentenças aceitas:** `()` e `(()())`
- 
-**Execução de `()`** (pilha inicial vazia)
- 
-| Passo | Estado | Lê | Pilha antes | Transição | Novo estado | Pilha depois |
-|---|---|---|---|---|---|---|
-| 1 | q0 | `(` | vazia | `(`, ε, P | q0 | `P` |
-| 2 | q0 | `)` | `P` | `)`, P, ε | q0 | vazia |
-| 3 | q0 | fim da fita | vazia | `?`, `?`, ε | q1 | vazia |
- 
-**Resultado:** aceita. A fita terminou com a pilha vazia, no estado final `q1`.
- 
-**Execução de `(()())`**
+**Execução** (pilha inicial vazia)
  
 | Passo | Estado | Lê | Pilha antes | Transição | Novo estado | Pilha depois |
 |---|---|---|---|---|---|---|
@@ -187,9 +143,45 @@ Cada parêntese aberto é guardado na pilha e cada parêntese fechado consome um
 | 6 | q0 | `)` | `P` | `)`, P, ε | q0 | vazia |
 | 7 | q0 | fim da fita | vazia | `?`, `?`, ε | q1 | vazia |
  
-**Resultado:** aceita. Todos os parênteses abertos foram fechados.
+**Resultado final: ACEITA.** A fita terminou com a pilha vazia, no estado final `q1`. Todos os parênteses abertos foram fechados.
  
-**Sentença rejeitada neste autômato:** `(()`. A fita termina com um `P` sobrando na pilha. A transição para `q1` exige pilha vazia, então o autômato permanece em `q0`, que não é estado final.
+---
+ 
+### Caso de teste 2: Rejeição (sentença rejeitada)
+ 
+**Autômato:** reconhece **L = aⁿbⁿa, n ≥ 1**, ou seja, uma sequência de `a`s, seguida da mesma quantidade de `b`s, terminando com um `a`.
+ 
+**Dados**
+ 
+| Campo | Valor |
+|---|---|
+| Alfabeto de Entrada (Σ) | a, b |
+| Lista de Estados (Q) | q0, q1, q2 |
+| Estado Inicial (q₀) | q0 |
+| Estados Finais (F) | q2 |
+| Alfabeto da Pilha (V) | A, Z₀ |
+ 
+**Transições**
+ 
+| # | Atual | Próximo | Lido Fita | Lido Pilha | Gravado Pilha | Função |
+|---|---|---|---|---|---|---|
+| 1 | q0 | q0 | a | ε | A | Empilha um `A` para cada `a` |
+| 2 | q0 | q1 | b | A | ε | Primeiro `b`: desempilha `A` e muda de fase |
+| 3 | q1 | q1 | b | A | ε | Desempilha um `A` para cada `b` |
+| 4 | q1 | q2 | a | Z₀ | ε | Pilha só com `Z₀`: o `a` final leva à aceitação |
+ 
+**Entrada:** `aaba`
+ 
+**Execução** (pilha inicial `Z₀`, topo à esquerda)
+ 
+| Passo | Estado | Lê | Topo | Transição | Novo estado | Pilha |
+|---|---|---|---|---|---|---|
+| 1 | q0 | `a` | Z₀ | (a, ε, A) | q0 | `A Z₀` |
+| 2 | q0 | `a` | A | (a, ε, A) | q0 | `A A Z₀` |
+| 3 | q0 | `b` | A | (b, A, ε) | q1 | `A Z₀` |
+| 4 | q1 | `a` | A | nenhuma | – | – |
+ 
+**Resultado final: REJEITADA.** No passo 4, o autômato está em `q1`, lê `a` e o topo da pilha é `A`. A única transição de `q1` para `a` exige `Z₀` no topo, então não há movimento possível. A entrada tinha dois `a`s e apenas um `b`, por isso sobrou um `A` na pilha.
  
 ---
  
