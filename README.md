@@ -20,7 +20,11 @@ Simulador web de Autômato de Pilha Determinístico, desenvolvido para a discipl
 **Acesso:** [https://simuladorautomatopilhadeterministic-sable.vercel.app/](https://simuladorautomatopilhadeterministic-sable.vercel.app/)
  
 O simulador permite cadastrar estados, transições, estado inicial e estados finais de um APD, e testar sentenças acompanhando a leitura da fita e a pilha a cada passo.
- 
+
+<img width="1241" height="787" alt="image" src="https://github.com/user-attachments/assets/07269463-e94b-4d44-adf7-7d518d30e8ba" />
+
+ <img width="1199" height="828" alt="image" src="https://github.com/user-attachments/assets/f1fcfbff-5139-4dc2-8d67-7693dd205d03" />
+
 ---
  
 ## 2. O que é um APD e sua estrutura
